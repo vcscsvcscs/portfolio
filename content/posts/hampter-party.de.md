@@ -52,6 +52,17 @@ Das Setup besteht aus drei Hauptteilen:
 
 Der Nachteil liegt auf der Hand: Ein einzelner Laptop ist ein Single Point of Failure. Bei einem kostenlosen Partyspiel rund um Hamster kann ich damit gut leben.
 
+## Platz für eine größere Party
+
+Der Go-Server ist so geschrieben, dass er mit einer einzigen oder mit vielen Instanzen laufen kann. Jeder Raum läuft in einer eigenen **Goroutine**, die das Spiel 60-mal pro Sekunde aktualisiert, und eine Instanz beherbergt bis zu 50 Räume. Wenn das nicht reicht, können sich mehrere Instanzen als Kubernetes-**StatefulSet** die Arbeit teilen:
+
+- **Jedes Spiel gehört zu einem Pod.** Es liegt in dessen Arbeitsspeicher, und seine ID beginnt mit der Nummer des Pods, sodass alle anderen Pods wissen, wo es zu finden ist.
+- **Jeder Pod kann jeden Spieler annehmen.** Landet ein Spieler über den Tunnel bei einem Pod, der sein Spiel nicht hostet, reicht dieser die WebSocket-Verbindung an den zuständigen Pod durch.
+- **Die Pods finden einander.** Über das Kubernetes-DNS erkennen sie, welche anderen Pods es gibt, und führen ihre Spielelisten zusammen. So sehen die Spieler eine einzige Lobby, ganz ohne gemeinsame Datenbank im Hintergrund.
+- **Heruntergefahren wird mit Rücksicht.** Ein Pod, der gleich beendet wird, nimmt keine neuen Spiele mehr an, warnt seine Spieler und wartet bis zu fünf Minuten darauf, dass sie das Spiel verlassen.
+
+In einem größeren Cluster kann ein **Horizontal Pod Autoscaler** je nach CPU-Last Pods hinzufügen und entfernen. Auf dem Laptop verzichte ich darauf und betreibe nur einen einzigen Pod, denn weitere Pods auf demselben Rechner würden keine zusätzliche Kapazität bringen. Sollte der Laptop für die Party jemals zu klein werden, kann ich einen weiteren Rechner in den Cluster aufnehmen und horizontal skalieren, ohne den Code des Spiels zu ändern.
+
 ## Komm und mach jemanden platt
 
 Ich habe wegen eines Memes eine Domain gekauft, und am Ende ist daraus ein Echtzeit-Multiplayer-Spiel samt Infrastruktur und Monitoring geworden. Es vereint Spieleentwicklung und Cloud-Engineering in einem Projekt, und eine riesige Katze kommt auch darin vor.

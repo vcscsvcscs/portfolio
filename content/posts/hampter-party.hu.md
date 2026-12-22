@@ -52,6 +52,17 @@ A monitorozásról a **Grafana** gondoskodik. Ha a szerver egy otthoni laptop, j
 
 A kompromisszum egyértelmű: a rendszer egyetlen laptopon áll vagy bukik. Egy hörcsögökről szóló, ingyenes partijátéknál ez nekem bőven belefér.
 
+## Hogy egy nagyobb buli is elférjen
+
+A Go nyelvű szerver úgy készült, hogy egyetlen példányban és több példányban is futhasson. Minden játékszoba egy külön **goroutine**, amely másodpercenként 60-szor frissíti a játékot, és egy példány legfeljebb 50 szobát szolgál ki. Ha ez már nem elég, több példány is megoszthatja egymás között a munkát egy Kubernetes **StatefulSet** részeként:
+
+- **Minden játék egyetlen podhoz tartozik.** Annak a podnak a memóriájában él, az azonosítója pedig a pod sorszámával kezdődik, így az összes többi pod tudja, hol keresse.
+- **Bármelyik pod fogadhat bármelyik játékost.** Ha az alagút olyan podhoz irányít egy játékost, amely nem az ő játékát futtatja, az a pod továbbítja a WebSocket-kapcsolatot ahhoz, amelyik futtatja.
+- **A podok megtalálják egymást.** A Kubernetes DNS segítségével fedezik fel a társaikat, és összefésülik a játéklistáikat, így a játékosok egyetlen közös lobbit látnak, és ehhez nincs szükség megosztott adatbázisra a háttérben.
+- **A leállás kíméletes.** A leállni készülő pod nem fogad új játékokat, figyelmezteti a játékosait, és legfeljebb öt percig vár, hogy távozzanak.
+
+Nagyobb klaszteren egy **Horizontal Pod Autoscaler** a CPU-terhelés változásának megfelelően indíthat és távolíthat el podokat. A laptopon ezt kihagyom, és egyetlen podot futtatok, mert ugyanazon a gépen a további podok nem növelnék a kapacitást. Ha a buli egyszer kinőné a laptopot, csatlakoztathatok egy újabb gépet a klaszterhez, és horizontálisan skálázhatok anélkül, hogy a játék kódján változtatnom kellene.
+
 ## Gyere, és lapíts ki valakit!
 
 Egy mém miatt vettem egy domaint, és a végén egy valós idejű többjátékos játék lett belőle, saját infrastruktúrával és monitorozással. Egyetlen projektben találkozik a játékfejlesztés és a felhőmérnöki munka, és még egy óriásmacska is van benne.

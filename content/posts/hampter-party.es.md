@@ -52,6 +52,17 @@ El montaje tiene tres partes principales:
 
 La contrapartida es evidente: un solo portátil es un punto único de fallo. Tratándose de un party game gratuito sobre hámsteres, lo asumo sin problema.
 
+## Hacer sitio para una fiesta más grande
+
+El servidor en Go está escrito para funcionar con una sola instancia o con muchas. Cada sala se ejecuta en su propia **goroutine**, que actualiza la partida 60 veces por segundo, y una instancia aloja hasta 50 salas. Cuando eso no basta, varias instancias, desplegadas como un **StatefulSet** de Kubernetes, pueden repartirse el trabajo:
+
+- **Cada partida pertenece a un pod.** Vive en la memoria de ese pod, y su ID empieza por el número del pod, así que todos los demás pods saben dónde encontrarla.
+- **Cualquier pod puede recibir a cualquier jugador.** Si el túnel lleva a un jugador hasta un pod que no aloja su partida, ese pod reenvía la conexión WebSocket al pod correcto.
+- **Los pods se localizan entre sí.** Se descubren a través del DNS de Kubernetes y combinan sus listas de partidas, de modo que los jugadores ven un único lobby, sin ninguna base de datos compartida detrás.
+- **El apagado es ordenado.** Un pod que está a punto de detenerse deja de aceptar partidas nuevas, avisa a sus jugadores y espera hasta cinco minutos a que se vayan.
+
+En un clúster más grande, un **Horizontal Pod Autoscaler** puede añadir y eliminar pods según varíe la carga de CPU. En el portátil prescindo de él y ejecuto un solo pod, porque más pods en la misma máquina no aportarían capacidad adicional. Si algún día el portátil se le queda pequeño a la fiesta, puedo incorporar otra máquina al clúster y escalar horizontalmente sin cambiar el código del juego.
+
 ## Ven a espachurrar a alguien
 
 Compré un dominio por culpa de un meme y acabé con un juego multijugador en tiempo real, su infraestructura y su monitorización. El proyecto combina el desarrollo de videojuegos con la ingeniería en la nube, y además tiene un gato gigante.

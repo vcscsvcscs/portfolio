@@ -52,6 +52,17 @@ Kokoonpanossa on kolme pääosaa:
 
 Kääntöpuoli on selvä: yksi ainoa läppäri on yksittäinen vikaantumispiste. Kun kyse on ilmaisesta hamsteriaiheisesta partypelistä, se sopii minulle hyvin.
 
+## Tilaa isommille bileille
+
+Go-palvelin on kirjoitettu niin, että sitä voi ajaa yhtenä tai useana instanssina. Jokaisella pelihuoneella on oma **goroutine**, joka päivittää peliä 60 kertaa sekunnissa, ja yksi instanssi isännöi enintään 50 huonetta. Kun se ei riitä, useat instanssit voivat jakaa työn Kubernetesin **StatefulSetinä**:
+
+- **Jokainen peli kuuluu yhdelle podille.** Peli on kyseisen podin muistissa, ja sen tunniste alkaa podin numerolla, joten kaikki muut podit tietävät, mistä se löytyy.
+- **Mikä tahansa podi voi ottaa vastaan kenet tahansa pelaajan.** Jos tunneli ohjaa pelaajan podille, joka ei isännöi hänen peliään, kyseinen podi välittää WebSocket-yhteyden sille podille, joka isännöi.
+- **Podit löytävät toisensa.** Ne etsivät vertaisensa Kubernetesin DNS:n avulla ja yhdistävät pelilistansa, joten pelaajat näkevät yhden yhteisen aulan, eikä sen taustalla ole jaettua tietokantaa.
+- **Sammutukset hoidetaan pehmeästi.** Pian pysähtyvä podi ei enää ota vastaan uusia pelejä, varoittaa pelaajiaan ja odottaa enintään viisi minuuttia, että he poistuvat.
+
+Suuremmassa klusterissa **Horizontal Pod Autoscaler** voi lisätä ja poistaa podeja suorittimen kuormituksen muuttuessa. Läppärillä jätän sen pois ja ajan yhtä ainoaa podia, koska samalle koneelle lisätyt podit eivät toisi lisää kapasiteettia. Jos bileet joskus kasvavat läppärille liian suuriksi, voin liittää klusteriin toisen koneen ja skaalata ulospäin muuttamatta pelin koodia.
+
 ## Tule litistämään joku
 
 Ostin verkkotunnuksen meemin takia, ja lopulta käsissäni oli reaaliaikainen moninpeli sekä sen infrastruktuuri ja valvonta. Samassa projektissa yhdistyvät pelikehitys ja pilvitekniikka, ja onhan siinä myös jättikissa.

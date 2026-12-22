@@ -52,6 +52,17 @@ The setup has three main parts:
 
 The trade-off is clear: a single laptop is a single point of failure. For a free party game about hamsters, I am comfortable with that.
 
+## Making room for a bigger party
+
+The Go server is written to run as one instance or as many. Every game room is its own **goroutine**, which updates the game 60 times a second, and one instance hosts up to 50 rooms. When that is not enough, several instances can share the work as a Kubernetes **StatefulSet**:
+
+- **Each game belongs to one pod.** It lives in that pod's memory, and its ID starts with the pod's number, so every other pod knows where to find it.
+- **Any pod can take any player.** If the tunnel hands a player to a pod that does not host their game, that pod relays the WebSocket connection to the one that does.
+- **The pods find each other.** They discover their peers through Kubernetes DNS and merge their game lists, so players see a single lobby, with no shared database behind it.
+- **Shutdowns are gentle.** A pod that is about to stop accepts no new games, warns its players and waits up to five minutes for them to leave.
+
+On a larger cluster, a **Horizontal Pod Autoscaler** can add and remove pods as the CPU load changes. On the laptop I leave it out and run a single pod, because extra pods on the same machine would not add any capacity. If the party ever outgrows the laptop, I can join another machine to the cluster and scale out without changing the game's code.
+
 ## Come and squish someone
 
 I bought a domain because of a meme and ended up with a real-time multiplayer game, its infrastructure and its monitoring. It brings game development and cloud engineering together in one project, and it has a giant cat in it.
