@@ -5,7 +5,7 @@ on:
   push:
     branches: [master]
     paths: ["content/**"]
-  workflow_dispatch: # manual run: submit every page in the sitemap
+  workflow_dispatch: # manual run: submit every indexable page
 
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
