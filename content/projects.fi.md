@@ -10,6 +10,17 @@ Poimintoja avoimen lähdekoodin, kokeellista ja henkilökohtaisista hankkeista.
 
 ---
 
+## 🐹 hampter.party
+Ilmainen moninpelattava partymätkintä, jonka tähtinä ovat pienet otukset ja innoittajana hampter-meemi. Jopa 20 pelaajaa litistää toisiaan selaimessa ilman latauksia tai käyttäjätiliä.
+
+**Teemat:** Go sekä asiakas- että palvelinpuolella • Ebitengine (Ebiten) käännettynä WebAssemblyksi • Kubernetes läppärillä • Cloudflare-hostaus ja Tunnel • Grafana-valvonta.
+
+🎮 Pelaa: https://hampter.party
+
+📝 Kirjoitus: [Näin se on rakennettu]({{< relref "posts/hampter-party" >}})
+
+---
+
 ## 🌳 GenerationsHeritage
 Avoimen lähdekoodin sukupuu / digitaalisen perinnön alusta tarinoiden ja suhteiden pitkäaikaiseen tallentamiseen.
 

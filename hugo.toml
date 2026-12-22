@@ -4,6 +4,16 @@ theme = "hugo-coder"
 locale = "en"
 defaultContentLanguage = "en"
 enableEmoji = true
+enableRobotsTXT = true
+
+# Expose static/images to Hugo's image processing (resized WebP, social previews)
+[module]
+[[module.mounts]]
+source = "assets"
+target = "assets"
+[[module.mounts]]
+source = "static/images"
+target = "assets/images"
 
 [pagination]
 pagerSize = 6
@@ -50,7 +60,7 @@ hideColorSchemeToggle = false
 # Series see also post count
 maxSeeAlsoItems = 5
 # Custom CSS
-customCSS = ["css/navigation.css", "css/services-cards.css"]
+customCSS = ["css/navigation.css", "css/services-cards.css", "css/images.css"]
 # Custom SCSS, file path is relative to Hugo's asset folder (default: {your project root}/assets)
 customSCSS = []
 
@@ -180,7 +190,7 @@ url = "tel:+36203379067"
 name = "RSS"
 icon = "fa-solid fa-rss fa-2x"
 weight = 5
-url = "index.xml"
+url = "posts/index.xml"
 rel = "alternate"
 type = "application/rss+xml"
 
@@ -188,6 +198,7 @@ type = "application/rss+xml"
 label = ":uk:"
 
 [languages.en.params]
+headTitle = "Csongor Csaba Vargha · Cloud & AI Engineer in Budapest"
 navTitle = "Csongor Vargha"
 label = ":uk:"
 
@@ -222,6 +233,7 @@ label = ":finland:"
 title = "Csongor Csaba Vargha"
 
 [languages.fi.params]
+headTitle = "Csongor Csaba Vargha · Cloud & AI -insinööri, Budapest"
 navTitle = "Csongor Vargha"
 label = ":finland:"
 author = "Csongor Csaba Vargha"
@@ -259,6 +271,7 @@ label = ":hungary:"
 title = "Csongor Csaba Vargha"
 
 [languages.hu.params]
+headTitle = "Vargha Csongor Csaba · Felhő és AI mérnök, Budapest"
 navTitle = "Csongor Vargha"
 label = ":hungary:"
 author = "Csongor Csaba Vargha"
@@ -296,6 +309,7 @@ label = ":de:"
 title = "Csongor Csaba Vargha"
 
 [languages.de.params]
+headTitle = "Csongor Csaba Vargha · Cloud & AI Engineer in Budapest"
 navTitle = "Csongor Vargha"
 label = ":de:"
 author = "Csongor Csaba Vargha"
@@ -333,6 +347,7 @@ label = ":es:"
 title = "Csongor Csaba Vargha"
 
 [languages.es.params]
+headTitle = "Csongor Csaba Vargha · Ingeniero Cloud & IA en Budapest"
 navTitle = "Csongor Vargha"
 label = ":es:"
 author = "Csongor Csaba Vargha"

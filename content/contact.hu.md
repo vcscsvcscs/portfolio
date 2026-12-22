@@ -1,6 +1,7 @@
 +++
 title = "Kapcsolat"
 slug = "contact"
+description = "Kapcsolat: Vargha Csongor Csaba budapesti felhő és AI mérnök. Felhőarchitektúra, migráció és generatív AI projektek."
 +++
 
 Elérsz az alábbi csatornákon:

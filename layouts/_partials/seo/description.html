@@ -1,0 +1,2 @@
+{{- $desc := .Description | default .Summary | default site.Params.description | plainify | htmlUnescape | strings.TrimSpace -}}
+{{- return $desc -}}

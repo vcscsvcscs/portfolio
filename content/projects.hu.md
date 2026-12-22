@@ -10,6 +10,17 @@ Válogatás nyílt forráskódú, kísérleti és személyes kezdeményezésekb�
 
 ---
 
+## 🐹 hampter.party
+Ingyenes, többjátékos bunyós partijáték apró állatkákról, amelyet a hampter mém ihletett. Legfeljebb 20 játékos lapíthatja ki egymást a böngészőben, letöltés és regisztráció nélkül.
+
+**Technológia / Témák:** Go kliens- és szerveroldalon • WebAssemblyre fordított Ebitengine (Ebiten) • Kubernetes egy laptopon • Cloudflare-hosztolás és Cloudflare Tunnel • Grafana-monitorozás.
+
+🎮 Játék: https://hampter.party
+
+📝 Bejegyzés: [Így készült]({{< relref "posts/hampter-party" >}})
+
+---
+
 ## 🌳 GenerationsHeritage
 Nyílt forráskódú családfa / digitális örökség platform több generáció történeteinek és kapcsolódó anyagainak megőrzésére.
 

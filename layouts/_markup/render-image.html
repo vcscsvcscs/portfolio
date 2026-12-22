@@ -1,0 +1,24 @@
+{{- /*
+  Serves Markdown images as resized WebP with explicit dimensions, so the originals
+  (some over 10 MB) are not what visitors download. Unknown or external images pass through.
+*/ -}}
+{{- $src := .Destination | safeURL -}}
+{{- $loading := cond (eq .Ordinal 0) "eager" "lazy" -}}
+{{- $res := "" -}}
+{{- if not (urls.Parse .Destination).IsAbs -}}
+  {{- with resources.Get (strings.TrimPrefix "/" .Destination) -}}
+    {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType }}{{ $res = . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- if $res -}}
+  {{- if eq $res.MediaType.SubType "jpeg" }}{{ $res = $res.Filter images.AutoOrient }}{{ end -}}
+  {{- $full := $res.Resize (printf "%dx webp q82" (math.Min $res.Width 1800 | int)) -}}
+  {{- $srcset := slice -}}
+  {{- if gt $full.Width 900 -}}
+    {{- $small := $res.Resize "900x webp q82" -}}
+    {{- $srcset = slice (printf "%s 900w" $small.RelPermalink) (printf "%s %dw" $full.RelPermalink $full.Width) -}}
+  {{- end -}}
+  <img src="{{ $full.RelPermalink }}"{{ with $srcset }} srcset="{{ delimit . ", " }}" sizes="(max-width: 900px) 100vw, 900px"{{ end }} width="{{ $full.Width }}" height="{{ $full.Height }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="{{ $loading }}" decoding="async">
+{{- else -}}
+  <img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="{{ $loading }}">
+{{- end -}}

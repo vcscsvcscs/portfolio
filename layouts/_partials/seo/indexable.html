@@ -1,0 +1,3 @@
+{{- /* Tag, category, author and series listings are thin link lists: keep them out of search. */ -}}
+{{- $hidden := or (in (slice "taxonomy" "term" "404") .Kind) .Params.noindex -}}
+{{- return (not $hidden) -}}

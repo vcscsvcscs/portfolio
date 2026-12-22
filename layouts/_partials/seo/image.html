@@ -1,0 +1,29 @@
+{{- /*
+  Picks the social preview image for a page and returns a dict: url, width, height, alt, large.
+  Order: `images` front matter, the first Markdown image in the content, the site avatar.
+*/ -}}
+{{- $src := "" -}}
+{{- $alt := .Title -}}
+{{- with .Params.images -}}
+  {{- $src = index . 0 -}}
+{{- else -}}
+  {{- with findRESubmatch `!\[([^\]]*)\]\(([^)\s]+)` .RawContent 1 -}}
+    {{- $alt = index . 0 1 -}}
+    {{- $src = index . 0 2 -}}
+  {{- end -}}
+{{- end -}}
+{{- $large := ne $src "" -}}
+{{- if not $src -}}
+  {{- $src = site.Params.avatarURL -}}
+  {{- $alt = site.Params.author -}}
+{{- end -}}
+{{- $out := dict "url" ($src | absURL) "alt" $alt "large" $large -}}
+{{- with resources.Get (strings.TrimPrefix "/" $src) -}}
+  {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
+    {{- $img := . -}}
+    {{- if eq .MediaType.SubType "jpeg" }}{{ $img = $img.Filter images.AutoOrient }}{{ end -}}
+    {{- if and $large (gt $img.Width 1200) }}{{ $img = $img.Resize "1200x jpg q82" }}{{ end -}}
+    {{- $out = merge $out (dict "url" $img.Permalink "width" $img.Width "height" $img.Height) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

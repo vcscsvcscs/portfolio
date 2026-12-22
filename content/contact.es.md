@@ -1,6 +1,7 @@
 +++
 title = "Contacto"
 slug = "contact"
+description = "Contacta con Csongor Csaba Vargha, ingeniero Cloud & IA en Budapest, para proyectos de arquitectura cloud, migración e IA generativa."
 +++
 
 Puedes contactarme a través de:

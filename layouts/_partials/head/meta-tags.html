@@ -1,0 +1,48 @@
+{{- /* Overrides the theme's version to add preview images and proper locales. */ -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+
+{{ if .Site.Params.csp }}
+{{ partial "csp.html" . }}
+{{ end }}
+
+{{- $desc := partial "seo/description.html" . -}}
+{{- $title := cond .IsHome (.Site.Params.headTitle | default .Site.Title) .Title -}}
+{{- $img := partialCached "seo/image.html" . . -}}
+{{- $locales := dict "en" "en_US" "fi" "fi_FI" "hu" "hu_HU" "de" "de_DE" "es" "es_ES" -}}
+{{- $isPost := and .IsPage (eq .Section "posts") }}
+
+{{ with .Site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
+<meta name="description" content="{{ $desc }}">
+<meta name="keywords" content="{{ (delimit (.Keywords | default .Params.tags | default slice) ", ") | default .Site.Params.keywords }}">
+{{ if or .Params.fediverseCreator .Site.Params.fediverseCreator }}<meta name="fediverse:creator" content="{{ .Params.fediverseCreator | default .Site.Params.fediverseCreator }}">{{ end }}
+
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:type" content="{{ cond $isPost "article" "website" }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:locale" content="{{ index $locales .Site.Language.Lang | default .Site.Language.Lang }}">
+{{- range .Translations }}
+<meta property="og:locale:alternate" content="{{ index $locales .Language.Lang | default .Language.Lang }}">
+{{- end }}
+<meta property="og:image" content="{{ $img.url }}">
+{{- with $img.width }}
+<meta property="og:image:width" content="{{ . }}">
+<meta property="og:image:height" content="{{ $img.height }}">
+{{- end }}
+<meta property="og:image:alt" content="{{ $img.alt }}">
+{{- if $isPost }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- range .Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- end }}
+
+<meta name="twitter:card" content="{{ cond $img.large "summary_large_image" "summary" }}">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $img.url }}">
+<meta name="twitter:image:alt" content="{{ $img.alt }}">

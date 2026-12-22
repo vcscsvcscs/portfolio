@@ -10,6 +10,17 @@ Selección curada de código abierto, experimentos y desarrollos personales.
 
 ---
 
+## 🐹 hampter.party
+Party game multijugador gratuito de peleas entre animalitos, inspirado en el meme del hampter. Hasta 20 jugadores se espachurran unos a otros en el navegador, sin descargas ni cuentas.
+
+**Stack / Temas:** Go en cliente y servidor • Ebitengine (Ebiten) compilado a WebAssembly • Kubernetes en un portátil • Alojamiento en Cloudflare y Cloudflare Tunnel • Monitorización con Grafana.
+
+🎮 Jugar: https://hampter.party
+
+📝 Artículo: [Cómo está hecho]({{< relref "posts/hampter-party" >}})
+
+---
+
 ## 🌳 GenerationsHeritage
 Plataforma open source de árbol genealógico / patrimonio digital para preservar historias multigeneracionales.
 

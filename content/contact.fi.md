@@ -1,6 +1,7 @@
 +++
 title = "Yhteys"
 slug = "contact"
+description = "Ota yhteyttä Csongor Csaba Varghaan, budapestilaiseen Cloud & AI -insinööriin: pilviarkkitehtuuri, migraatiot ja generatiivinen tekoäly."
 +++
 
 Voit ottaa minuun yhteyttä seuraavilla tavoilla:

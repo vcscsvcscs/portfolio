@@ -1,0 +1,49 @@
+name: IndexNow
+
+# Cloudflare Pages deploys each push to master. Once that finishes, tell IndexNow which pages changed.
+on:
+  push:
+    branches: [master]
+    paths: ["content/**"]
+  workflow_dispatch: # manual run: submit every page in the sitemap
+
+permissions:
+  contents: read
+  checks: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Wait for the Cloudflare Pages deploy
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for _ in $(seq 60); do
+            result=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs" \
+              --jq '.check_runs[] | select(.app.slug == "cloudflare-workers-and-pages") | .conclusion // "running"' | head -n 1) || result=""
+            echo "Cloudflare Pages: ${result:-not started}"
+            case "$result" in
+              success) exit 0 ;;
+              ""|running) sleep 15 ;;
+              *) echo "::error::The deploy did not succeed, so nothing was submitted."; exit 1 ;;
+            esac
+          done
+          echo "::error::Timed out waiting for the Cloudflare Pages deploy."
+          exit 1
+
+      - name: Submit changed pages
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 scripts/indexnow.py --since "$BEFORE"
+
+      - name: Submit every page
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 scripts/indexnow.py --all

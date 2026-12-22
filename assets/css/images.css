@@ -1,0 +1,4 @@
+/* Images carry width/height attributes to avoid layout shift; keep their aspect ratio when scaled. */
+.content img {
+  height: auto;
+}

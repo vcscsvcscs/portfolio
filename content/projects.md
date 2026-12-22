@@ -11,6 +11,17 @@ A curated list of things I've built, explored or incubated. Open source, experim
 
 ---
 
+## 🐹 hampter.party
+Free multiplayer party brawler about small critters, inspired by the hampter meme. Up to 20 players squish each other in the browser, with no download and no account.
+
+**Stack / Themes:** Go on client and server • Ebitengine (Ebiten) compiled to WebAssembly • Kubernetes on a laptop • Cloudflare hosting and Tunnel • Grafana monitoring.
+
+🎮 Play: https://hampter.party
+
+📝 Post: [How it is built]({{< relref "posts/hampter-party" >}})
+
+---
+
 ## 🌳 GenerationsHeritage
 Open source family tree / digital heritage platform preserving multi‑generational stories, relationships and artifacts for the future.
 

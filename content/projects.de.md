@@ -10,6 +10,17 @@ Eine kuratierte Auswahl aus Open Source, Experimenten und persönlichen Builds.
 
 ---
 
+## 🐹 hampter.party
+Kostenloser Multiplayer-Party-Brawler rund um kleine Tierchen, inspiriert vom hampter-Meme. Bis zu 20 Spieler machen sich gegenseitig im Browser platt, ohne Download und ohne Konto.
+
+**Stack / Themen:** Go auf Client und Server • Ebitengine (Ebiten), nach WebAssembly kompiliert • Kubernetes auf einem Laptop • Hosting und Tunnel über Cloudflare • Monitoring mit Grafana.
+
+🎮 Spielen: https://hampter.party
+
+📝 Beitrag: [So ist das Spiel aufgebaut]({{< relref "posts/hampter-party" >}})
+
+---
+
 ## 🌳 GenerationsHeritage
 Open Source Stammbaum / Digital Heritage Plattform zur Bewahrung mehrgenerationaler Geschichten & Beziehungen.
 
