@@ -54,14 +54,14 @@ Kääntöpuoli on selvä: yksi ainoa läppäri on yksittäinen vikaantumispiste.
 
 ## Tilaa isommille bileille
 
-Go-palvelin on kirjoitettu niin, että sitä voi ajaa yhtenä tai useana instanssina. Jokaisella pelihuoneella on oma **goroutine**, joka päivittää peliä 60 kertaa sekunnissa, ja yksi instanssi isännöi enintään 50 huonetta. Kun se ei riitä, useat instanssit voivat jakaa työn Kubernetesin **StatefulSetinä**:
+Go-palvelin on kirjoitettu niin, että sitä voi ajaa yhtenä tai useana instanssina. Jokainen pelihuone pyörii omassa **goroutinessaan**, joka päivittää peliä 60 kertaa sekunnissa, ja yhteen instanssiin mahtuu enintään 50 huonetta. Kun se ei riitä, työn voi jakaa usealle instanssille, jotka muodostavat Kubernetesissa **StatefulSetin**:
 
-- **Jokainen peli kuuluu yhdelle podille.** Peli on kyseisen podin muistissa, ja sen tunniste alkaa podin numerolla, joten kaikki muut podit tietävät, mistä se löytyy.
-- **Mikä tahansa podi voi ottaa vastaan kenet tahansa pelaajan.** Jos tunneli ohjaa pelaajan podille, joka ei isännöi hänen peliään, kyseinen podi välittää WebSocket-yhteyden sille podille, joka isännöi.
-- **Podit löytävät toisensa.** Ne etsivät vertaisensa Kubernetesin DNS:n avulla ja yhdistävät pelilistansa, joten pelaajat näkevät yhden yhteisen aulan, eikä sen taustalla ole jaettua tietokantaa.
-- **Sammutukset hoidetaan pehmeästi.** Pian pysähtyvä podi ei enää ota vastaan uusia pelejä, varoittaa pelaajiaan ja odottaa enintään viisi minuuttia, että he poistuvat.
+- **Jokainen peli kuuluu yhdelle podille.** Peli on kyseisen podin muistissa, ja pelin tunniste alkaa podin numerolla, joten kaikki muut podit tietävät, mistä peli löytyy.
+- **Mikä tahansa podi voi ottaa vastaan kenet tahansa pelaajan.** Jos tunneli ohjaa pelaajan podille, jossa hänen pelinsä ei ole käynnissä, tämä podi välittää WebSocket-yhteyden sille podille, jossa peli pyörii.
+- **Podit löytävät toisensa.** Ne selvittävät muiden podien osoitteet Kubernetesin DNS:n avulla ja yhdistävät pelilistansa, joten pelaajat näkevät yhden yhteisen aulan, vaikka sen taustalla ei ole jaettua tietokantaa.
+- **Podit sammutetaan hellävaraisesti.** Sammumassa oleva podi ei enää ota vastaan uusia pelejä, vaan varoittaa pelaajiaan ja odottaa heidän poistumistaan enintään viisi minuuttia.
 
-Suuremmassa klusterissa **Horizontal Pod Autoscaler** voi lisätä ja poistaa podeja suorittimen kuormituksen muuttuessa. Läppärillä jätän sen pois ja ajan yhtä ainoaa podia, koska samalle koneelle lisätyt podit eivät toisi lisää kapasiteettia. Jos bileet joskus kasvavat läppärille liian suuriksi, voin liittää klusteriin toisen koneen ja skaalata ulospäin muuttamatta pelin koodia.
+Suuremmassa klusterissa **Horizontal Pod Autoscaler** voi lisätä ja poistaa podeja suorittimen kuormituksen mukaan. Läppärillä en käytä sitä, vaan ajan vain yhtä podia, koska samalle koneelle lisätyt podit eivät toisi lisää kapasiteettia. Jos bileet joskus kasvavat läppärille liian suuriksi, voin liittää klusteriin toisen koneen ja skaalata palvelimen usealle podille muuttamatta pelin koodia.
 
 ## Tule litistämään joku
 

@@ -54,7 +54,7 @@ Der Nachteil liegt auf der Hand: Ein einzelner Laptop ist ein Single Point of Fa
 
 ## Platz für eine größere Party
 
-Der Go-Server ist so geschrieben, dass er mit einer einzigen oder mit vielen Instanzen laufen kann. Jeder Raum läuft in einer eigenen **Goroutine**, die das Spiel 60-mal pro Sekunde aktualisiert, und eine Instanz beherbergt bis zu 50 Räume. Wenn das nicht reicht, können sich mehrere Instanzen als Kubernetes-**StatefulSet** die Arbeit teilen:
+Der Go-Server ist für eine einzige Instanz ebenso ausgelegt wie für viele. Jeder Raum läuft in einer eigenen **Goroutine**, die das Spiel 60-mal pro Sekunde aktualisiert, und eine Instanz beherbergt bis zu 50 Räume. Wenn das nicht reicht, können sich mehrere Instanzen als Kubernetes-**StatefulSet** die Arbeit teilen:
 
 - **Jedes Spiel gehört zu einem Pod.** Es liegt in dessen Arbeitsspeicher, und seine ID beginnt mit der Nummer des Pods, sodass alle anderen Pods wissen, wo es zu finden ist.
 - **Jeder Pod kann jeden Spieler annehmen.** Landet ein Spieler über den Tunnel bei einem Pod, der sein Spiel nicht hostet, reicht dieser die WebSocket-Verbindung an den zuständigen Pod durch.

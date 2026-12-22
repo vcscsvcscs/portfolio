@@ -54,14 +54,14 @@ A kompromisszum egyértelmű: a rendszer egyetlen laptopon áll vagy bukik. Egy 
 
 ## Hogy egy nagyobb buli is elférjen
 
-A Go nyelvű szerver úgy készült, hogy egyetlen példányban és több példányban is futhasson. Minden játékszoba egy külön **goroutine**, amely másodpercenként 60-szor frissíti a játékot, és egy példány legfeljebb 50 szobát szolgál ki. Ha ez már nem elég, több példány is megoszthatja egymás között a munkát egy Kubernetes **StatefulSet** részeként:
+A Go nyelvű szerver úgy készült, hogy egy vagy több példányban is futhasson. Minden játékszoba külön **goroutine**, amely másodpercenként 60-szor frissíti a játékot, és egy példány legfeljebb 50 szobát szolgál ki. Ha ez már nem elég, Kubernetes-**StatefulSetként** futtatva több példány is osztozhat a munkán:
 
-- **Minden játék egyetlen podhoz tartozik.** Annak a podnak a memóriájában él, az azonosítója pedig a pod sorszámával kezdődik, így az összes többi pod tudja, hol keresse.
-- **Bármelyik pod fogadhat bármelyik játékost.** Ha az alagút olyan podhoz irányít egy játékost, amely nem az ő játékát futtatja, az a pod továbbítja a WebSocket-kapcsolatot ahhoz, amelyik futtatja.
-- **A podok megtalálják egymást.** A Kubernetes DNS segítségével fedezik fel a társaikat, és összefésülik a játéklistáikat, így a játékosok egyetlen közös lobbit látnak, és ehhez nincs szükség megosztott adatbázisra a háttérben.
-- **A leállás kíméletes.** A leállni készülő pod nem fogad új játékokat, figyelmezteti a játékosait, és legfeljebb öt percig vár, hogy távozzanak.
+- **Minden játék egyetlen podhoz tartozik.** A játék ennek a podnak a memóriájában él, az azonosítója pedig a pod sorszámával kezdődik, így az összes többi pod tudja, hol keresse.
+- **Bármelyik pod bármelyik játékost fogadhatja.** Ha az alagút olyan podhoz irányít egy játékost, amelyen nem az ő játéka fut, a pod továbbítja a WebSocket-kapcsolatot ahhoz, amelyiken igen.
+- **A podok megtalálják egymást.** A Kubernetes DNS segítségével fedezik fel a társaikat, és összefésülik a játéklistáikat, így a játékosok egyetlen lobbit látnak, amely mögött nincs közös adatbázis.
+- **A leállás kíméletes.** A leállni készülő pod már nem fogad új játékot, figyelmezteti a játékosait, és legfeljebb öt percet vár arra, hogy távozzanak.
 
-Nagyobb klaszteren egy **Horizontal Pod Autoscaler** a CPU-terhelés változásának megfelelően indíthat és távolíthat el podokat. A laptopon ezt kihagyom, és egyetlen podot futtatok, mert ugyanazon a gépen a további podok nem növelnék a kapacitást. Ha a buli egyszer kinőné a laptopot, csatlakoztathatok egy újabb gépet a klaszterhez, és horizontálisan skálázhatok anélkül, hogy a játék kódján változtatnom kellene.
+Nagyobb klaszteren egy **Horizontal Pod Autoscaler** a CPU-terhelés változását követve indíthat és állíthat le podokat. A laptopon ilyet nem használok, csak egyetlen podot futtatok, mert ugyanazon a gépen a további podok nem növelnék a kapacitást. Ha a buli egyszer kinövi a laptopot, csatlakoztathatok egy újabb gépet a klaszterhez, és horizontálisan skálázhatom a szervert anélkül, hogy a játék kódjához hozzá kellene nyúlnom.
 
 ## Gyere, és lapíts ki valakit!
 
